@@ -2,7 +2,7 @@ package net.treset.audio_hotkeys.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.treset.vanillaconfig.tools.TextTools;
 
@@ -34,7 +34,7 @@ public class OverlayManager {
     public static void renderOverlay(GuiGraphicsExtractor ctx) {
         if(!shouldRender || renderOverlay == null || Minecraft.getInstance().gui.hud.isHidden()) return;
 
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, renderOverlay.sprite.getIdentifier(), 5, 5, 24, 24);
+        ctx.blitSprite(GuiPipeline.TEXTURED, renderOverlay.sprite.getIdentifier(), 5, 5, 24, 24);
         ctx.text(Minecraft.getInstance().font, Component.literal(TextTools.translateOrDefault(renderOverlay.text)), 31, 13, 0xFFFFFFFF);
     }
 }
